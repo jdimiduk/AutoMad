@@ -5,7 +5,8 @@ Created on Thu Oct 17 14:08:59 2024
 @author: dragon
 """
 
-from flask import Flask, Markup, render_template, request
+from flask import Flask, render_template, request
+from markupsafe import Markup
 from pathlib import Path
 import pandas as pd
 import json
