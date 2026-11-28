@@ -1,5 +1,5 @@
 import {useState} from 'react'
-import {getStory, getFromText, getPage, saveStory} from './Api.jsx';
+import {getStory, getFromText, getPage, saveStory, blanksFromText} from './Api.jsx';
 
 export function PrewrittenStories({stories, selectedStory, setSelectedStory, setShowStory, setStoryHTML}){
 	
@@ -17,9 +17,9 @@ export function PrewrittenStories({stories, selectedStory, setSelectedStory, set
 	)
 }
 
-export function PasteText({setShowStory, setStoryHTML}){	
+export function PasteText({setShowStory, setShowBlanks, setStoryHTML, setBlanks}){	
 	const [pastedText, setPastedText] = useState();
-	const [sillyness, setSillyness] = useState(33);
+	const [sillyness, setSillyness] = useState(16);
 	
 	let handleTextChange = (event) => {
 		setPastedText(event.target.value);
@@ -33,7 +33,9 @@ export function PasteText({setShowStory, setStoryHTML}){
 	<div>
 	<textarea className="textarea textarea-xl" placeholder="Paste text here"  onChange={handleTextChange} value={pastedText}></textarea>
 	<input type="range" min={0} max="100" className="range" onChange={handleSillyChange} value={sillyness}></input>
-	<button  className="btn btn-outline btn-sm" onClick={()=> getFromText(pastedText, sillyness, setStoryHTML, setShowStory)}>Submit</button>
+	<button  className="btn btn-outline btn-sm" onClick={()=> getFromText(pastedText, sillyness, setStoryHTML, setShowStory)}>Make it silly</button>
+	<button  className="btn btn-outline btn-sm" onClick={()=> blanksFromText(pastedText, sillyness, setStoryHTML, setShowStory, setShowBlanks, setBlanks)}>
+	Give me blanks</button>
 	</div>
 	)
 }
@@ -48,7 +50,6 @@ export function SillyPage({setShowStory, setStoryHTML}){
 	
 	let handleSillyChange = (event) => {
 		setSillyness(event.target.value);
-		console.log(pageHTML);
 	}
 	
 	function getPageFromAPI(url, sillyness, setPageHTML){
@@ -78,4 +79,18 @@ export function StoryDisplay({storyHTML, setShowStory}){
 	 <div dangerouslySetInnerHTML={createMarkup()}/>
 	 </div>
 	 )
+}
+
+export function BlanksEntry({storyHTML, replaceBlanks, blanks, setBlanks}){
+	
+	function handleChange(blank){
+		blank.name=event.target.value;
+	}
+	
+	return(
+	<div>
+	{blanks.map(blank=><textarea className="textarea textarea-xl" placeholder={blank.name} onChange={(e) => {handleChange(blank)}}></textarea>)}
+	<button  className="btn btn-outline btn-sm" onClick={()=> replaceBlanks()}>Submit Words</button>
+	</div>
+	)
 }

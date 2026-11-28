@@ -51,6 +51,19 @@ def autoMad(story, percent, madDictionary, replaceCategories = None):
     newStory = [maybeReplace(word, percent, madDictionary, replaceCategories) for word in words]
     return ''.join(newStory)
   
+def madBlanks(story, percent, madDictionary, replaceCategories = None):
+    if replaceCategories == None:
+        replaceCategories = []
+    words = re.split(r"(?<!')\b(?!')",story) #split the story on word boundries
+    newStory = [maybeReplace(word, percent, madDictionary, replaceCategories) for word in words]
+    blanks = [word.strip('_') for word in newStory if word[0:2]=='__']
+    blanks = [{'name' : word} for word in blanks]
+    storyDict = {}
+    story = ''.join(newStory)
+    storyDict['story'] = story
+    storyDict['blanks'] = blanks    
+    return storyDict
+
 def maybeReplace(word: str, percent: int, madDictionary: madDictionary.MadDictionary, replaceCategories: Optional[list[str]]) -> str: 
     if re.fullmatch("[A-Za-z'0-9]+", word) is not None and random.random()<.01*percent:
         return processWord(word, madDictionary, replaceCategories)
@@ -74,6 +87,8 @@ def processWord(word, madDictionary, replaceCategories):
         wordType = posToCategory(pos)
         newWord = madDictionary.getWordInflect(wordType,pos)
         wordOut += ' ' + newWord
+    if pos in ['CC','DT']: #override to not replace conjunctions and articles, they often aren't very funny
+        return word
     return wordOut
     
     

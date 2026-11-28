@@ -133,3 +133,11 @@ def read_structural_elements(elements):
       toc = value.get('tableOfContents')
       text += read_structural_elements(toc.get('content'))
   return text
+
+def getPosDictionary():
+    dictionary=getDictionary()
+    dictionary.dictionary = dictionary.dictionary.truncate(after=0)
+    columns = dictionary.dictionary.columns
+    columns = ['__' + column + '__' for column in columns]
+    dictionary.dictionary.loc[0] = columns
+    return dictionary
