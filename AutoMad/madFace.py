@@ -10,7 +10,7 @@ from markupsafe import Markup
 from pathlib import Path
 import pandas as pd
 import json
-from flask_cors import CORS, cross_origin
+from flask_cors import CORS, cross_origin       
 
 from madLibFeeder import noPeeling
 import autoMad
@@ -81,6 +81,7 @@ def getStory():
         story = autoMad.autoMad(rawStory,33,wordGrabber.getDictionary()).replace("\n","<br>")
     storyDump = json.dumps(story)
     storyJson = '{"story": ' + storyDump + '}'
+    wordGrabber.getPosDictionary
     return storyJson
     
 @app.route("/text", methods = (["POST"]))
@@ -91,8 +92,17 @@ def madText():
     story = autoMad.autoMad(text,int(sillyFactor),wordGrabber.getDictionary(), ['pokemon'])
     storyDump = json.dumps(story)
     storyJson = '{"story": ' + storyDump + '}'
+    wordGrabber.getPosDictionary()
     return storyJson
 
+@app.route("/blanks", methods = (["POST"]))
+@cross_origin()
+def madBlanks():
+    text = request.form.get('text')
+    sillyFactor = request.form.get('sillyness')
+    story = autoMad.madBlanks(text,int(sillyFactor),wordGrabber.getPosDictionary(), ['pokemon'])
+    storyDump = json.dumps(story)
+    return story
 
 
 app.run(host = "0.0.0.0") #, debug=True
