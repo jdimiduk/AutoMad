@@ -54,6 +54,28 @@ export function getFromText(story, sillyness, setStoryHTML, setShowStory){
     });
 }
 
+export function translateFromText(story, sillyness, setStoryHTML, setShowStory){
+	const formData = new FormData();
+	formData.append("text", story);
+	formData.append("sillyness", sillyness);
+	const config = {
+		headers: {
+		  "content-type": "multipart/form-data",
+		},
+	};
+	const url = hostIP + "/translate";
+	axios.post(url, formData, config).then((response) => {
+	setStoryHTML(response.data.story);
+	console.log(response);
+	console.log(response.data);
+	console.log(response.data.data);
+	setShowStory(true);
+  })
+    .catch((error) => {
+      handleAxiosError(error, renderError);
+    });
+}
+
 export function blanksFromText(story, sillyness, setStoryHTML, setShowStory, setShowBlanks, setBlanks){
 	const formData = new FormData();
 	formData.append("text", story);
@@ -88,6 +110,26 @@ export function getPage(pageURL, sillyness, setStoryHTML, setShowStory){
 		},
 	};
 	const url = hostIP + "/renderPage";
+	axios.post(url, formData, config).then((response) => {
+		console.log(response);
+		setStoryHTML(response.data.html);
+		setShowStory(true);
+  })
+    .catch((error) => {
+      handleAxiosError(error, renderError);
+    });
+}
+
+export function translatePage(pageURL, sillyness, setStoryHTML, setShowStory){
+	const formData = new FormData();
+	formData.append("targetURL", pageURL);
+	formData.append("sillyness", sillyness);
+	const config = {
+		headers: {
+		  "content-type": "multipart/form-data",
+		},
+	};
+	const url = hostIP + "/translatePage";
 	axios.post(url, formData, config).then((response) => {
 		console.log(response);
 		setStoryHTML(response.data.html);

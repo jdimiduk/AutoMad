@@ -1,5 +1,5 @@
 import {useState} from 'react'
-import {getStory, getFromText, getPage, saveStory, blanksFromText} from './Api.jsx';
+import {getStory, getFromText, getPage, translatePage, saveStory, blanksFromText, translateFromText} from './Api.jsx';
 
 export function PrewrittenStories({stories, selectedStory, setSelectedStory, setShowStory, setStoryHTML}){
 	
@@ -36,6 +36,7 @@ export function PasteText({setShowStory, setShowBlanks, setStoryHTML, setBlanks}
 	<button  className="btn btn-outline btn-sm" onClick={()=> getFromText(pastedText, sillyness, setStoryHTML, setShowStory)}>Make it silly</button>
 	<button  className="btn btn-outline btn-sm" onClick={()=> blanksFromText(pastedText, sillyness, setStoryHTML, setShowStory, setShowBlanks, setBlanks)}>
 	Give me blanks</button>
+	<button  className="btn btn-outline btn-sm" onClick={()=> translateFromText(pastedText, sillyness, setStoryHTML, setShowStory)}>Google transloop</button>
 	</div>
 	)
 }
@@ -57,12 +58,18 @@ export function SillyPage({setShowStory, setStoryHTML}){
 		setShowStory(true);
 	}
 	
+	function translatePageFromAPI(url, sillyness, setPageHTML){
+		translatePage(url, sillyness, setPageHTML);
+		setShowStory(true);
+	}
+	
 	
 	return(
 	<div>
 	<textarea className="textarea textarea-lg w-full" placeholder="Paste url"  onChange={handleTextChange} value={url}></textarea>
 	<input type="range" min={0} max="100" className="range" onChange={handleSillyChange} value={sillyness}></input>
 	<button  className="btn btn-outline btn-sm" onClick={()=> getPageFromAPI(url, sillyness, setStoryHTML, setShowStory)}>Submit</button>
+	<button  className="btn btn-outline btn-sm" onClick={()=> translatePageFromAPI(url, sillyness, setStoryHTML, setShowStory)}>Google transloop</button>
 	</div>
 	)
 }
