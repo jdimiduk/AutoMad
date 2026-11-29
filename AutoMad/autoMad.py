@@ -41,7 +41,7 @@ POS_MAPPING = {
     }
 
 def posToCategory(pos):
-    return POS_MAPPING[pos]
+    return POS_MAPPING.get(pos, SILLYWORD)
     
         
 def autoMad(story, percent, madDictionary, replaceCategories = None):

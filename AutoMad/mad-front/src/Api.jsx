@@ -1,6 +1,6 @@
 import axios from "axios";
 
-const hostIP = "http://192.168.1.154:5000"
+const hostIP = "" // same origin as Flask
 
 export function getStories(setStories){
 	axios.get(hostIP + "/stories").then((response) => {

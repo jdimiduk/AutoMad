@@ -31,7 +31,7 @@ export function PasteText({setShowStory, setShowBlanks, setStoryHTML, setBlanks}
 	
 	return(
 	<div>
-	<textarea className="textarea textarea-xl" placeholder="Paste text here"  onChange={handleTextChange} value={pastedText}></textarea>
+	<textarea className="textarea textarea-xl w-full" placeholder="Paste text here"  onChange={handleTextChange} value={pastedText}></textarea>
 	<input type="range" min={0} max="100" className="range" onChange={handleSillyChange} value={sillyness}></input>
 	<button  className="btn btn-outline btn-sm" onClick={()=> getFromText(pastedText, sillyness, setStoryHTML, setShowStory)}>Make it silly</button>
 	<button  className="btn btn-outline btn-sm" onClick={()=> blanksFromText(pastedText, sillyness, setStoryHTML, setShowStory, setShowBlanks, setBlanks)}>
@@ -60,7 +60,7 @@ export function SillyPage({setShowStory, setStoryHTML}){
 	
 	return(
 	<div>
-	<textarea className="textarea textarea-lg" placeholder="Paste url"  onChange={handleTextChange} value={url}></textarea>
+	<textarea className="textarea textarea-lg w-full" placeholder="Paste url"  onChange={handleTextChange} value={url}></textarea>
 	<input type="range" min={0} max="100" className="range" onChange={handleSillyChange} value={sillyness}></input>
 	<button  className="btn btn-outline btn-sm" onClick={()=> getPageFromAPI(url, sillyness, setStoryHTML, setShowStory)}>Submit</button>
 	</div>
