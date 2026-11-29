@@ -17,6 +17,7 @@ import autoMad
 import soupPourer
 import storySaver
 import wordGrabber
+import googlePourer
 
 frontend  = Path(__file__).parent /"mad-front"/"dist"
 app = Flask(__name__,  template_folder = frontend, static_folder = frontend, static_url_path = "")
@@ -94,6 +95,28 @@ def madText():
     storyJson = '{"story": ' + storyDump + '}'
     wordGrabber.getPosDictionary()
     return storyJson
+
+@app.route("/translate", methods = (["POST"]))
+@cross_origin()
+def madTranslate():
+    text = request.form.get('text')
+    sillyFactor = request.form.get('sillyness')
+    story = autoMad.autoMad(text,int(sillyFactor),wordGrabber.getDictionary(), ['pokemon'])
+    storyDump = json.dumps(story)
+    storyJson = '{"story": ' + storyDump + '}'
+    wordGrabber.getPosDictionary()
+    return storyJson
+
+@app.route("/translatePage", methods = ['POST'])
+@cross_origin()
+def translatePage():
+    soupSpoon = request.form.get('targetURL')
+    sillyFactor = request.form.get('sillyness')
+    pageout = googlePourer.translatePage(soupSpoon,int(sillyFactor))
+    pageoutJson = json.dumps(pageout)
+    pageJson= '{"html": ' + pageoutJson + '}'
+    return pageJson
+
 
 @app.route("/blanks", methods = (["POST"]))
 @cross_origin()

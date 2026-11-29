@@ -14,6 +14,7 @@ dependencies = [
     "google-api-python-client>=2.202.0",
     "google-auth>=2.63.1",
     "google-auth-oauthlib>=1.5.0",
+    "googletrans>=4.0.2",
     "nltk>=3.10.4",
     "pandas>=3.1.1",
     "pyinflect>=0.5.1",
