@@ -13,7 +13,7 @@ import autoMad
 import wordGrabber
 
 def getPage(url):
-    response = requests.get(url)
+    response = requests.get(url, headers={"User-Agent": "Mozilla/5.0 (AutoMad)"}, timeout=15)
     html_data = response.text
     soup = BeautifulSoup(html_data,"html.parser")
     return soup
